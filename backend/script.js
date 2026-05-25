@@ -6,6 +6,9 @@ const cors= require('cors')
 const connectDb = require('./config/db')
 const morgan = require('morgan')
 const studentrouter = require('./route/students')
+const dns=require("dns")
+
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
 connectDb()
 
 app.use(cors())

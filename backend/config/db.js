@@ -7,7 +7,7 @@ try{
 
 }
 catch(error){
-console.log("mongose  connected faild", error.massage)
+console.log("mongoose connected failed", error.message)
 process.exit(1)
 }
 }

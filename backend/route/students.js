@@ -2,108 +2,86 @@ const express = require('express')
 const router = express.Router()
 const students = require('../module/Student')
 
-//creat student 
+// create student
 router.post('/', async (req, res) => {
     try {
-        const { name, email, number, collage } = req.body
-        const newStudent = new students({ name, email, number, collage })
+        const { name, email, number, collage, age, studentClass, address } = req.body
 
-        //required req val 
         if (!name || !email || !number || !collage) {
             return res.status(400).json({ message: "all fields are required" })
         }
-        //i will check user exist aur not        
-        const existingStudent = await students.findone({ email })
+
+        const existingStudent = await students.findOne({ email })
         if (existingStudent) {
-            return res.status(400).json({ message: "student all ready exist with this email" })
+            return res.status(400).json({ message: "student already exist with this email" })
         }
-        const savedstudent = await newStudent.save();
-        res.status(201).json({ message: "student sucess", Student: savedstudent, status: "success", })
+
+        const newStudent = new students({ name, email, number, collage, age, studentClass, address })
+        const savedstudent = await newStudent.save()
+        res.status(201).json({ message: "student success", Student: savedstudent, status: "success" })
     }
     catch (error) {
-        return res.status(500).json({ massage: error.message })
+        return res.status(500).json({ message: error.message })
     }
 })
 
-//show student list 
+// get all students
 router.get('/', async (req, res) => {
     try {
-        const student = await students.find();
-        res.status(200).json({ message: "student fatch successfully ", Student: student, status: "success", })
-
+        const student = await students.find()
+        res.status(200).json({ message: "student fetched successfully", Student: student, status: "success" })
     } catch (error) {
-        return res.status(500).json({ massage: error.message })
+        return res.status(500).json({ message: error.message })
     }
 })
 
-
-//Get a studen tby id
+// get student by id
 router.get('/:id', async (req, res) => {
     try {
         const id = req.params.id
         const studentid = await students.findById(id)
-        if (!students) {
-            return res.status(400).json({ message: "student not found" })
+        if (!studentid) {
+            return res.status(404).json({ message: "student not found" })
         }
-
-        res.status(200).json({ message: "student fatch successfully ", Student: studentid, status: "success", })
-
+        res.status(200).json({ message: "student fetched successfully", Student: studentid, status: "success" })
     } catch (error) {
-        return res.status(500).json({ massage: error.message })
+        return res.status(500).json({ message: error.message })
     }
 })
 
-
-//update student 
+// update student
 router.put('/:id', async (req, res) => {
     try {
-        const { name, email, number, collage, } = req.body
+        const { name, email, number, collage, age, studentClass, address } = req.body
         if (!name || !email || !number || !collage) {
             return res.status(400).json({ message: "all fields are required" })
         }
 
-        const updatedStudent = await students.findByIdAndUpdate(req.params.id, {
-            name, email, number, collage
-        })
+        const updatedStudent = await students.findByIdAndUpdate(
+            req.params.id,
+            { name, email, number, collage, age, studentClass, address },
+            { new: true }
+        )
         if (!updatedStudent) {
-            return res.status(400).json({ message: "student not found" })
-
+            return res.status(404).json({ message: "student not found" })
         }
-        res.status(201).json({
-            message: "student update successfully ", Student: updatedStudent, status: "success",
-        })
-
-
+        res.status(200).json({ message: "student updated successfully", Student: updatedStudent, status: "success" })
     } catch (error) {
-        return res.status(500).json({ massage: error.message })
+        return res.status(500).json({ message: error.message })
     }
-
 })
 
-
-// delete by id
+// delete student by id
 router.delete('/:id', async (req, res) => {
     try {
-
         const studentdelete = await students.findByIdAndDelete(req.params.id)
         if (!studentdelete) {
-            return res.status(400).json({ message: "student not found" })
+            return res.status(404).json({ message: "student not found" })
         }
-
-        res.status(200).json({ message: "student fatch successfully ", Student: studentdelete, status: "success", })
-
+        res.status(200).json({ message: "student deleted successfully", Student: studentdelete, status: "success" })
+    } catch (error) {
+        return res.status(500).json({ message: error.message })
     }
-
-
-    catch (error) {
-        return res.status(500).json({ massage: error.message })
-    }
-
 })
 
-
-
-module.exports = router;
-
-
-
+module.exports = router

@@ -1,0 +1,17 @@
+   <div class="container-fluid">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="login-container mt-5 ">
+                <h3 class="coles">ADD STUDENT</h3>
+                <h5 class="coles">{{addproductmassage}}</h5>
+                <form #addproduct="ngForm" (ngSubmit)="submit(addproduct.value)">
+                    <input (click)="clic()" type="text" ngModel name="name" placeholder="Student Name" >
+                    <input (click)="clic()" type="email" ngModel name="email" placeholder="Student Email">
+                    <input (click)="clic()" type="number" ngModel name="number" placeholder="Student Number">
+                    <input (click)="clic()" type="text" ngModel name="collage" placeholder="College Name">
+                    <button type="submit">ADD STUDENT</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

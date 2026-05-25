@@ -1,0 +1,16 @@
+<div class="container-fluid">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="login-container mt-5 ">
+                <h3 class="coles">EDIT STUDENT</h3>
+                <form #addproduct="ngForm" (ngSubmit)="submit(addproduct.value)">
+                    <input type="text" [ngModel]="productdata?.name" name="name" placeholder="Student Name">
+                    <input type="email" [ngModel]="productdata?.email" name="email" placeholder="Student Email">
+                    <input type="number" [ngModel]="productdata?.number" name="number" placeholder="Student Number">
+                    <input type="text" [ngModel]="productdata?.collage" name="collage" placeholder="College Name">
+                    <button type="submit">UPDATE STUDENT</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
